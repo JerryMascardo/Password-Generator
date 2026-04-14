@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator + Strength Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card" aria-labelledby="app-title">
+        <header class="card-header">
+          <h1 id="app-title">Password Generator + Strength Checker</h1>
+          <p>Create secure passwords and instantly evaluate their strength.</p>
+        </header>
+
+        <div class="password-output" aria-live="polite">
+          <label for="password" class="sr-only">Generated password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Click Generate to create a password"
+            readonly
+          />
+          <div class="output-actions">
+            <button id="toggleVisibility" type="button" class="icon-button" aria-label="Show password">
+              👁
+            </button>
+            <button id="copyPassword" type="button" class="icon-button" aria-label="Copy password">
+              📋
+            </button>
+          </div>
+        </div>
+        <p id="copyMessage" class="copy-message" role="status" aria-live="polite"></p>
+
+        <div class="control-group">
+          <div class="length-row">
+            <label for="length">Password length</label>
+            <span id="lengthValue">12</span>
+          </div>
+          <input id="length" type="range" min="6" max="32" value="12" />
+        </div>
+
+        <fieldset class="options">
+          <legend>Character options</legend>
+          <label><input type="checkbox" id="uppercase" checked /> Uppercase (A–Z)</label>
+          <label><input type="checkbox" id="lowercase" checked /> Lowercase (a–z)</label>
+          <label><input type="checkbox" id="numbers" checked /> Numbers (0–9)</label>
+          <label><input type="checkbox" id="symbols" checked /> Symbols (!@#$%^&*)</label>
+        </fieldset>
+
+        <button id="generatePassword" class="primary-button" type="button">Generate Password</button>
+
+        <section class="analysis" aria-live="polite">
+          <div class="strength-header">
+            <h2>Password Strength</h2>
+            <span id="strengthText" class="strength-text weak">Weak</span>
+          </div>
+          <div class="strength-bar-track" aria-hidden="true">
+            <div id="strengthBar" class="strength-bar weak" style="width: 20%"></div>
+          </div>
+
+          <div class="crack-time">
+            <span class="label">Estimated time to crack:</span>
+            <span id="crackTime" class="value">Instantly</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
